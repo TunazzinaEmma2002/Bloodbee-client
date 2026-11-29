@@ -4,7 +4,7 @@ import Link from "next/link";
 import PageHead from "@/components/PageHead";
 import ImageUpload from "@/components/ImageUpload";
 import { useFetch, fmtDate } from "@/lib/hooks";
-import { api, DISTRICTS } from "@/lib/api";
+import { api, DISTRICTS, uploadImage } from "@/lib/api";
 import { useApp } from "@/components/Providers";
 
 export default function Campaigns() {
@@ -27,6 +27,16 @@ export default function Campaigns() {
     if (!user) return notify("Please login to register", "err");
     try { const r = await api(`/campaigns/${c._id}/join`, { method: "POST" }); notify(r.joined ? "You are registered!" : "Registration cancelled"); reload(); }
     catch (e) { notify(e.message, "err"); }
+  }
+    async function changeBanner(c, file) {
+    if (!file) return;
+    try {
+      notify("Uploading…");
+      const url = await uploadImage(file);
+      await api(`/campaigns/${c._id}`, { method: "PATCH", body: { banner: url } });
+      notify("Banner updated");
+      reload();
+    } catch (e) { notify(e.message, "err"); }
   }
   async function del(c) {
     try { await api(`/campaigns/${c._id}`, { method: "DELETE" }); notify("Campaign deleted"); reload(); }
@@ -78,7 +88,15 @@ export default function Campaigns() {
                 {c.description && <p style={{ fontSize: ".88rem", color: "var(--muted)", marginBottom: "1rem" }}>{c.description}</p>}
                 <div className="row-gap">
                   <button className={`btn btn-sm ${c.joined ? "btn-outline" : "btn-honey"}`} style={{ flex: 1, justifyContent: "center" }} onClick={() => join(c)}>{c.joined ? "Cancel registration" : "Register Now"}</button>
-                  {c.mine && <button className="btn btn-outline btn-sm" aria-label="Delete" onClick={() => del(c)}><i className="fas fa-trash"></i></button>}
+                 {c.mine && (
+  <>
+    <label className="btn btn-outline btn-sm" style={{ cursor: "pointer" }}>
+      <i className="fas fa-image"></i> {c.banner ? "Change banner" : "Add banner"}
+      <input type="file" accept="image/*" hidden onChange={(e) => { changeBanner(c, e.target.files?.[0]); e.target.value = ""; }} />
+    </label>
+    <button className="btn btn-outline btn-sm" aria-label="Delete" onClick={() => del(c)}><i className="fas fa-trash"></i></button>
+  </>
+)}
                 </div>
               </div>
             </div>
