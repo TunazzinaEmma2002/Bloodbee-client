@@ -24,9 +24,9 @@ This is a group project built by three students.
 
 | | Name | Contribution |
 |---|---|---|
-| 🐝 | **Tunazzina Rahman** | _write your part here_ |
-| 🐝 | **Nabila Nusrat** | _write your part here_ |
-| 🐝 | **Farhana Bashir** | _write your part here_ |
+| 🐝 | **Tunazzina Rahman** | CSE batch 5 |
+| 🐝 | **Nabila Nusrat** | CSE batch 5 |
+| 🐝 | **Farhana Bashir** | CSE batch 5 |
 
 ---
 
