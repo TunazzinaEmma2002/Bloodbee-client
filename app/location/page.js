@@ -16,8 +16,8 @@ export default function Location() {
         <div className="container location-grid">
           <ul className="location-list" style={{ marginTop: 0 }}>
             <li><div className="ic"><i className="fas fa-location-dot"></i></div><div><b>Head Office</b><span>Habibullah Bahar University College, Shantinagar, Dhaka, Bangladesh</span></div></li>
-            <li><div className="ic"><i className="fas fa-phone"></i></div><div><b>Hotline</b><span>+880 1XXX-XXXXXX (24/7 Emergency)</span></div></li>
-            <li><div className="ic"><i className="fas fa-envelope"></i></div><div><b>Email</b><span>hello@bloodbee.bd</span></div></li>
+            <li><div className="ic"><i className="fas fa-phone"></i></div><div><b>Hotline</b><span>+8801919176131 / +880 1302879236 (24/7 Emergency)</span></div></li>
+            <li><div className="ic"><i className="fas fa-envelope"></i></div><div><b>Email</b><span>tunazzina1054@gmail.com</span></div></li>
             <li><div className="ic"><i className="fas fa-clock"></i></div><div><b>Support Hours</b><span>Every day, 8:00 AM – 11:00 PM</span></div></li>
           </ul>
           <div>
