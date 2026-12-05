@@ -663,3 +663,26 @@ body{transition:background-color .35s ease,color .35s ease;}
   .ecg .pulse{animation:none;stroke-dasharray:none;}
   .donors-grid>*,.req-grid>*,.campaigns-grid>*,.banks-list>*,.gallery-grid>*,.page-head h1{animation:none;}
 }
+/* ===== Update 2: rating stars, gender chip, maps, info note ===== */
+.star-pick{display:flex;align-items:center;gap:.15rem;margin:.6rem 0 .3rem;font-size:.82rem;color:var(--muted);}
+.star-pick span{margin-right:.35rem;}
+.star-pick button{background:none;border:none;cursor:pointer;color:#D9CDB0;font-size:1.25rem;line-height:1;padding:.1rem .12rem;transition:transform .15s,color .15s;}
+.star-pick button:hover{transform:scale(1.18);}
+.star-pick button.star-on,.star-on{color:#F3A521;}
+.star-pick button:focus-visible{outline:2px solid var(--blood);border-radius:6px;}
+.gender-chip{display:inline-flex;align-items:center;gap:.3rem;margin-left:.4rem;font-size:.72rem;font-weight:600;color:var(--muted);background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:.12rem .55rem;}
+.info-note{background:var(--cream);border:1px solid var(--honey);border-left:4px solid var(--honey-dark);border-radius:12px;padding:.8rem 1rem;font-size:.9rem;margin-bottom:1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;}
+.info-note i{color:var(--honey-dark);}
+.bank-map-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.2rem;margin-bottom:1.8rem;}
+.bank-map-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;}
+.bank-map-head h3{font-size:1.3rem;margin-bottom:.2rem;}
+.bank-map-head p{color:var(--muted);font-size:.92rem;}
+.bank-map-box iframe,.location-map-embed iframe{display:block;width:100%;height:360px;border:0;border-radius:12px;}
+.location-map-embed{border-radius:14px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);}
+.bank-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;}
+.bank-actions .btn-sm{padding:.4rem .8rem;font-size:.78rem;}
+.role-pick button:disabled{opacity:.6;cursor:wait;}
+@media (max-width:640px){.bank-map-box iframe,.location-map-embed iframe{height:280px;}}
+[data-theme="dark"] .bank-map-box{background:var(--card);}
+[data-theme="dark"] .star-pick button{color:#5a4a2e;}
+[data-theme="dark"] .star-pick button.star-on{color:#F3A521;}

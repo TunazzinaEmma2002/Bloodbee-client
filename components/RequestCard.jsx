@@ -1,12 +1,18 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
 import { ago } from "@/lib/hooks";
 import { useApp } from "./Providers";
 
 export default function RequestCard({ r, onChange }) {
   const { user, notify } = useApp();
+  const router = useRouter();
   async function respond() {
     if (!user) return notify("Please login first", "err");
+    if (user.role !== "donor") {
+      notify("Only donors can help. Please open a Donor account first (same email and phone is fine).", "err");
+      return router.push("/register?role=donor");
+    }
     try { await api(`/requests/${r._id}/respond`, { method: "POST" }); notify("Thank you! The requester can now see you are available."); onChange?.(); }
     catch (e) { notify(e.message, "err"); }
   }

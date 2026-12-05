@@ -19,7 +19,7 @@ export default function Dashboard() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => { if (ready && !user) router.replace("/login"); }, [ready, user, router]);
-  useEffect(() => { if (user) setF({ name: user.name, phone: user.phone, bloodGroup: user.bloodGroup || "", district: user.district || "", area: user.area || "", bio: user.bio || "", avatar: user.avatar || "", available: user.available !== false }); }, [user]);
+  useEffect(() => { if (user) setF({ name: user.name, phone: user.phone, gender: user.gender || "", dob: user.dob || "", bloodGroup: user.bloodGroup || "", district: user.district || "", area: user.area || "", bio: user.bio || "", avatar: user.avatar || "", available: user.available !== false }); }, [user]);
   if (!user || !f) return <div className="page-top container"><div className="skeleton" /></div>;
 
   const set = (k) => (e) => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
@@ -35,6 +35,12 @@ export default function Dashboard() {
     <>
       <PageHead icon="fa-gauge" eyebrow="My Hive" title={`Hello, ${user.name.split(" ")[0]}`} sub={isDonor ? "Track your Honey Points, requests and payments." : "Manage your profile, requests and payments."} />
       <div className="container page-body">
+        {user.role === "user" && (
+          <div className="info-note" style={{ marginBottom: "1.2rem" }}>
+            <i className="fas fa-hand-holding-heart"></i> Want to donate blood too? Open a separate <b>Donor account</b>. You can use the same email and phone.{" "}
+            <Link href="/register?role=donor" className="btn btn-honey btn-sm" style={{ marginLeft: ".4rem" }}>Create Donor Account</Link>
+          </div>
+        )}
         <div className="stat-tiles">
           {isDonor && <div className="stat-tile"><b>{user.donations}</b><span>Donations</span></div>}
           {isDonor && <div className="stat-tile"><b style={{ color: "var(--honey-dark)" }}>{user.honeyPoints}</b><span>Honey Points</span></div>}
@@ -47,6 +53,17 @@ export default function Dashboard() {
             <div className="profile-pic"><ImageUpload height={130} label="Add Photo" value={f.avatar} onDone={(url) => { setF({ ...f, avatar: url }); save({ avatar: url }); }} /></div>
             <div className="form-group"><label htmlFor="pn">Name</label><input id="pn" value={f.name} onChange={set("name")} /></div>
             <div className="form-group"><label htmlFor="pph">Phone</label><input id="pph" value={f.phone} onChange={set("phone")} /></div>
+            {user.role !== "org" && (
+              <div className="form-group"><label htmlFor="pg">Gender</label>
+                <select id="pg" value={f.gender} onChange={set("gender")}>
+                  <option value="">Select</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="prefer_not">Prefer not to say</option>
+                </select>
+              </div>
+            )}
+            {isDonor && <div className="form-group"><label htmlFor="pdob">Date of birth (age 18 to 59)</label><input id="pdob" type="date" value={f.dob} onChange={set("dob")} /></div>}
             {isDonor && <div className="form-group"><label htmlFor="pbg">Blood group</label><select id="pbg" value={f.bloodGroup} onChange={set("bloodGroup")}>{GROUPS.map((g) => <option key={g}>{g}</option>)}</select></div>}
             <div className="form-group"><label htmlFor="pd">District</label><select id="pd" value={f.district} onChange={set("district")}><option value="">Select</option>{DISTRICTS.map((g) => <option key={g}>{g}</option>)}</select></div>
             <div className="form-group"><label htmlFor="pa">Area</label><input id="pa" value={f.area} onChange={set("area")} /></div>

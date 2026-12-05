@@ -46,7 +46,7 @@ export default function Home() {
             <p>BloodBee connects verified donors, blood banks and organizations across Bangladesh — so no request for help ever goes unanswered.</p>
             <div className="hero-buttons">
               <Link href="/donors" className="btn btn-primary" style={{ padding: "1.1rem 2.2rem" }}><i className="fas fa-search"></i> Find a Donor</Link>
-              <Link href="/register" className="btn btn-honey" style={{ padding: "1.1rem 2.2rem" }}><i className="fas fa-hand-holding-heart"></i> Become a Donor</Link>
+              <Link href="/register?role=donor" className="btn btn-honey" style={{ padding: "1.1rem 2.2rem" }}><i className="fas fa-hand-holding-heart"></i> Be a Bee!</Link>
             </div>
             <div className="hero-stats">
               <div className="hero-stat"><b><CountUp to={s?.donors} /></b><span>Registered Donors</span></div>

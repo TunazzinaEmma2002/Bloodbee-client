@@ -15,7 +15,7 @@ export default function Admin() {
   const pays = useFetch(ok ? "/admin/payments" : null);
   const users = useFetch(ok ? "/admin/users" : null);
   const banks = useFetch(ok ? "/banks" : null);
-  const [b, setB] = useState({ name: "", area: "", district: "", phone: "", groups: "", note: "" });
+  const [b, setB] = useState({ name: "", area: "", district: "", phone: "", groups: "", note: "", mapUrl: "" });
 
   useEffect(() => { if (ready && !ok) router.replace("/"); }, [ready, ok, router]);
   if (!ok) return <div className="page-top container"><div className="skeleton" /></div>;
@@ -27,7 +27,7 @@ export default function Admin() {
   const patchUser = (u, body, msg) => act(() => api(`/admin/users/${u._id}`, { method: "PATCH", body }), msg, [users.reload]);
   const donated = (u) => act(() => api(`/admin/users/${u._id}/donation`, { method: "POST" }), `+50 Honey Points for ${u.name}`, [users.reload]);
   const delUser = (u) => act(() => api(`/admin/users/${u._id}`, { method: "DELETE" }), "User deleted", [users.reload, ov.reload]);
-  const addBank = (e) => { e.preventDefault(); act(() => api("/banks", { method: "POST", body: b }), "Blood bank added", [banks.reload]).then(() => setB({ name: "", area: "", district: "", phone: "", groups: "", note: "" })); };
+  const addBank = (e) => { e.preventDefault(); act(() => api("/banks", { method: "POST", body: b }), "Blood bank added", [banks.reload]).then(() => setB({ name: "", area: "", district: "", phone: "", groups: "", note: "", mapUrl: "" })); };
   const delBank = (x) => act(() => api(`/banks/${x._id}`, { method: "DELETE" }), "Blood bank deleted", [banks.reload]);
 
   const o = ov.data;
@@ -83,6 +83,7 @@ export default function Admin() {
                 <div className="form-group"><label htmlFor="bg">Groups (comma separated)</label><input id="bg" placeholder="O+, A+, B+" value={b.groups} onChange={(e) => setB({ ...b, groups: e.target.value })} /></div>
                 <div className="form-group"><label htmlFor="bo">Note</label><input id="bo" value={b.note} onChange={(e) => setB({ ...b, note: e.target.value })} /></div>
               </div>
+              <div className="form-group"><label htmlFor="bm">Google Maps link (optional)</label><input id="bm" placeholder="https://maps.app.goo.gl/..." value={b.mapUrl} onChange={(e) => setB({ ...b, mapUrl: e.target.value })} /></div>
               <button className="btn btn-primary">Add Blood Bank</button>
             </form>
             <div className="panel"><div className="tbl-wrap"><table className="tbl"><thead><tr><th>Name</th><th>District</th><th>Groups</th><th></th></tr></thead>

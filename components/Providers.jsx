@@ -41,7 +41,7 @@ export default function Providers({ children }) {
   async function authCall(kind, body) {
     const res = await fetch(`/api/auth/${kind}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const d = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(d.error || "Something went wrong");
+    if (!res.ok) { const err = new Error(d.error || "Something went wrong"); err.roles = d.roles; throw err; }
     setUser(d.user);
     return d.user;
   }
