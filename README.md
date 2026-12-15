@@ -168,6 +168,6 @@ lib/                   api helper, hooks
 
 <div align="center">
 
-Made with 🐝 and ❤️ in Bangladesh by **Tunazzina Rahman**, **Nabila Nusrat** and **Farhana Bashir**
+Made with 🐝 and ❤️ in Bangladesh by **Tunazzina Rahman**, **Nabila Nushrat** and **Farhana Bashir**
 
 </div>
